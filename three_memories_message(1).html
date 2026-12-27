@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three Memories ❤️</title>
+<style>
+:root{color-scheme:dark;--pink:#ff6f9f;--bg:#100e17;--panel:#1b1724;--muted:#b9adbf}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at top,#382039 0,#100e17 55%);color:#fff;font-family:system-ui,-apple-system,Segoe UI,sans-serif;padding:24px 16px}
+main{max-width:620px;margin:5vh auto;background:#1b1724eF;border:1px solid #ffffff18;border-radius:24px;padding:26px;box-shadow:0 20px 60px #0008}
+h1{font-size:clamp(28px,7vw,42px);margin:0 0 8px}p{line-height:1.65;color:#e8dfe9}.sub{color:var(--muted);margin-top:0}
+.step{padding:18px 0;border-top:1px solid #ffffff18}.step:first-of-type{border-top:0}
+label{display:block;font-weight:650;margin-bottom:10px}input,textarea{width:100%;border:1px solid #65576b;background:#100e17;color:#fff;border-radius:12px;padding:14px;font:inherit}textarea{min-height:95px;resize:vertical}
+button{border:0;border-radius:999px;background:var(--pink);color:#210d18;padding:13px 20px;font-weight:750;font-size:15px;cursor:pointer;margin-top:14px}
+button:disabled{opacity:.45;cursor:not-allowed}.hint{font-size:13px;color:var(--muted)}.error{color:#ff9bad;min-height:22px}.success{color:#9ee6bb}
+#letter{display:none;white-space:pre-wrap;background:#241c2c;padding:20px;border-radius:16px;line-height:1.8;margin-top:22px}
+#answers{display:none;margin-top:18px;padding:14px;border:1px solid #ffffff24;border-radius:14px}
+footer{font-size:12px;color:#9f94a5;margin-top:22px}
+</style>
+</head>
+<body>
+<main>
+<h1>Three Memories ❤️</h1>
+<p class="sub">A few little memories before the message...</p>
+<div id="quiz">
+  <section class="step">
+    <label for="a1">1. Yaad hai hum iss baar relationship mein kab aaye the?</label>
+    <input id="a1" autocomplete="off" placeholder="Your answer">
+    <div class="error" id="e1"></div>
+  </section>
+  <section class="step">
+    <label for="a2">2. Yaad hai hamari first kiss kab hui thi?</label>
+    <input id="a2" autocomplete="off" placeholder="Your answer">
+    <div class="error" id="e2"></div>
+  </section>
+  <section class="step">
+    <label for="a3">3. Main aaj bhi sabse zyada pyaar kisse karta hoon aur kiske liye kuch bhi kar sakta hoon?</label>
+    <textarea id="a3" placeholder="Type your answer..."></textarea>
+    <div class="error" id="e3"></div>
+  </section>
+  <button id="unlock">Unlock the message ❤️</button>
+  <p class="hint">The first two answers need to match. The third one is your own answer.</p>
+</div>
+<div id="letter">Yaarrr, mujhe bahottt zyada yaad aati hai aapki, literally har second. Mujhe pata hai aap bhi yahi bologi ki "mujhe bhi aati hai aapki yaad", par sach kahun toh aisa bilkul nahi lagta. Aapko meri yaad aati toh shayad ek message toh kar hi sakti thi, but anyways chhodo...
+
+Aaj bhi kuch bura hota hai ya achha, toh sabse pehle aapko batane ka mann karta hai mera, par bata hi nahi sakta main. Kabhi purani baatein yaad aa jaati hain toh apne aap hass deta hoon. Sochta hoon ki kaash sab pehle jaisa ho paaye, when you were actually interested in me.
+
+Main aapse koi shikayat nahi kar raha, na hi aapko force kar raha hoon mujhse baat karne ke liye. I'm telling you all this because ye sab bolne se mera mind thoda halka ho jaata hai. Aur agar aapko ye sab sunkar bura lagta hai, toh please bata dena yaar. ✋
+
+Bas aapki yaad hi aati rehti hai din bhar, aur main message bhi nahi kar pata kyunki har baar lagta hai ki kahin main aapko disturb toh nahi kar raha. Chalo, ye bhi chhodo...
+
+Aapko ye toh pata hi hai ki main aapse kitna pyaar karta hoon, toh iss baar woh nahi bataunga. 🥰
+
+Thankyou ❤️</div>
+<div id="answers">
+  <p class="success"><strong>Answers captured on this device.</strong></p>
+  <p class="hint">This static page cannot send answers to the website owner automatically. Use the button below to copy the answers and share them manually.</p>
+  <button id="copy">Copy answers</button>
+  <p id="copyStatus" class="hint"></p>
+</div>
+<footer>Made with memories ❤️</footer>
+</main>
+<script>
+const clean=s=>s.toLowerCase().trim().replace(/[.,!']/g,'').replace(/\s+/g,' ');
+function matches(value, accepted){return accepted.includes(clean(value));}
+document.getElementById('unlock').addEventListener('click',()=>{
+ const a1=document.getElementById('a1').value, a2=document.getElementById('a2').value, a3=document.getElementById('a3').value.trim();
+ const ok1=matches(a1,['7 august','7 aug','7th august','7th aug','august 7','aug 7','7/ august']);
+ const ok2=matches(a2,['24 october','24 oct','24th october','24th oct','october 24','oct 24','24/ october']);
+ document.getElementById('e1').textContent=ok1?'':'Not quite. Try remembering the date.';
+ document.getElementById('e2').textContent=ok2?'':'Not quite. Try remembering the date.';
+ document.getElementById('e3').textContent=a3?'':'Please type your answer.';
+ if(ok1&&ok2&&a3){
+   document.getElementById('quiz').style.display='none';
+   document.getElementById('letter').style.display='block';
+   document.getElementById('answers').style.display='block';
+   window.savedAnswers={first:a1,second:a2,third:a3};
+ }
+});
+document.getElementById('copy').addEventListener('click',async()=>{
+ const a=window.savedAnswers;
+ const text=`Three Memories answers\n1. ${a.first}\n2. ${a.second}\n3. ${a.third}`;
+ try{await navigator.clipboard.writeText(text);document.getElementById('copyStatus').textContent='Copied! You can now paste and send the answers.';}
+ catch(e){document.getElementById('copyStatus').textContent=text;}
+});
+</script>
+</body>
+</html>
