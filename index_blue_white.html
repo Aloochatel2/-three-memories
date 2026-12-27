@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#eaf4ff">
+<title>A Little Memory Test</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+:root{--navy:#123b68;--blue:#347fc4;--sky:#eaf4ff;--pale:#f6faff;--line:#d7e8f8;--ink:#173653;--muted:#6d849b}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:'DM Sans',sans-serif;color:var(--ink);background:radial-gradient(circle at 15% 12%,#fff 0 8%,transparent 30%),radial-gradient(circle at 90% 80%,#dceeff 0 5%,transparent 27%),linear-gradient(135deg,#f7fbff,#e6f2ff);overflow-x:hidden}
+body:before,body:after{content:"";position:fixed;border:1px solid #c8def2;border-radius:50%;width:260px;height:260px;pointer-events:none;opacity:.5}
+body:before{top:-150px;right:-70px}body:after{bottom:-170px;left:-90px;width:330px;height:330px}
+.wrap{width:min(92%,560px);margin:0 auto;padding:34px 0 50px;position:relative;z-index:1}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}
+.brand{font-size:12px;letter-spacing:3px;font-weight:700;color:#477cae}
+.sound{border:1px solid var(--line);background:#ffffffb8;color:var(--navy);padding:9px 13px;border-radius:99px;font:600 12px 'DM Sans';cursor:pointer}
+.card{background:#ffffffdf;border:1px solid #fff;border-radius:28px;padding:clamp(24px,6vw,42px);box-shadow:0 22px 65px #376b9818,0 3px 12px #376b980b;backdrop-filter:blur(12px)}
+.eyebrow{font-size:11px;letter-spacing:2.6px;text-transform:uppercase;color:var(--blue);font-weight:700}
+h1,h2{font-family:'Playfair Display',serif;color:var(--navy);font-weight:600}
+h1{font-size:clamp(36px,8vw,54px);line-height:1.08;margin:15px 0}
+h2{font-size:clamp(27px,6vw,36px);line-height:1.18;margin:12px 0 15px}
+p{line-height:1.75;color:#5e7892;font-size:15px}
+.spark{width:58px;height:58px;border-radius:20px;background:linear-gradient(145deg,#e7f3ff,#fff);display:grid;place-items:center;font-size:25px;color:var(--blue);box-shadow:inset 0 0 0 1px #d9eafb}
+.primary{width:100%;border:0;border-radius:14px;padding:15px 20px;margin-top:22px;background:linear-gradient(110deg,#276cae,#4d9bd9);color:white;font:700 14px 'DM Sans';letter-spacing:.3px;cursor:pointer;box-shadow:0 9px 20px #347fc433;transition:.2s}
+.primary:hover{transform:translateY(-2px);box-shadow:0 12px 24px #347fc444}
+.progress{height:5px;border-radius:20px;background:#e6f0fa;overflow:hidden;margin:0 0 24px}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#347fc4,#8fc5f2);transition:width .4s}
+.level{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.pill{font-size:11px;font-weight:700;color:#347fc4;background:#edf6ff;border:1px solid #dcecff;padding:7px 11px;border-radius:30px}
+input,textarea{width:100%;border:1.5px solid #dce9f6;background:#fafdff;border-radius:13px;padding:15px 16px;font:500 15px 'DM Sans';color:var(--ink);outline:none;transition:.2s;margin-top:12px}
+input:focus,textarea:focus{border-color:#68a7dc;box-shadow:0 0 0 4px #dceeff}
+textarea{min-height:110px;resize:vertical}
+.hint{font-size:12px;color:#91a4b7;margin-top:10px}
+.feedback{min-height:22px;font-size:13px;font-weight:600;color:#347fc4;margin-top:12px}
+.hidden{display:none!important}
+.success{animation:pop .45s ease}
+@keyframes pop{0%{transform:scale(.96);opacity:.4}100%{transform:scale(1);opacity:1}}
+.float{position:fixed;pointer-events:none;color:#8dbce5;opacity:.4;font-size:18px;animation:drift 8s ease-in-out infinite}
+.f1{top:20%;left:7%}.f2{top:70%;right:8%;animation-delay:2s}.f3{top:45%;right:4%;animation-delay:4s}
+@keyframes drift{50%{transform:translateY(-18px) rotate(12deg)}}
+.letter{white-space:pre-line;background:linear-gradient(145deg,#f8fcff,#edf6ff);border:1px solid #dceafa;border-radius:18px;padding:22px;line-height:1.9;font-size:14px;color:#31516f;max-height:55vh;overflow:auto}
+.small-note{text-align:center;font-size:11px;color:#91a4b7;margin-top:18px}
+.actions{display:flex;gap:10px;margin-top:14px}.actions button{flex:1;margin:0}
+.secondary{background:#f1f7fd;color:#347fc4;border:1px solid #dceafa;box-shadow:none}
+@media(max-width:420px){.wrap{padding-top:22px}.card{border-radius:23px}.actions{flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="float f1">✦</div><div class="float f2">✧</div><div class="float f3">⋆</div>
+<main class="wrap">
+  <div class="top"><div class="brand">A LITTLE MEMORY TEST</div><button class="sound" id="soundBtn">♫ Play music</button></div>
+  <section class="card" id="welcome">
+    <div class="spark">✦</div>
+    <div class="eyebrow" style="margin-top:25px">A tiny challenge awaits</div>
+    <h1>Oye, ek minute!</h1>
+    <p>Aapke liye ek chhota sa memory test hai. Teen sawaal hain, aur har level ke saath thoda sa surprise bhi.</p>
+    <p style="color:#347fc4;font-weight:600">Ready hain? Apni yaadash check karte hain.</p>
+    <button class="primary" onclick="start()">Let's begin <span aria-hidden="true">→</span></button>
+    <div class="small-note">Made with a little thought and a lot of memories.</div>
+  </section>
+
+  <section class="card hidden" id="quiz">
+    <div class="progress"><span id="bar"></span></div>
+    <div class="level"><span class="eyebrow">Your little challenge</span><span class="pill" id="level">LEVEL 01 / 03</span></div>
+    <div class="spark" id="symbol">01</div>
+    <h2 id="question"></h2>
+    <p id="subtext">Sochiye zara... jawab yaad aana chahiye.</p>
+    <div id="answerArea"><input id="answer" autocomplete="off" placeholder="Type your answer here..."></div>
+    <div class="feedback" id="feedback"></div>
+    <button class="primary" id="checkBtn" onclick="checkAnswer()">Check answer <span aria-hidden="true">→</span></button>
+    <div class="small-note">No pressure. Bas yaadon ka ek chhota sa test.</div>
+  </section>
+
+  <section class="card hidden" id="finish">
+    <div class="spark">✧</div>
+    <div class="eyebrow" style="margin-top:24px">All levels completed</div>
+    <h2>Well done, memory champion!</h2>
+    <p>Teenon levels complete ho gaye. Ab aapke liye ek chhota sa message hai.</p>
+    <button class="primary" onclick="reveal()">Unlock your surprise <span aria-hidden="true">→</span></button>
+  </section>
+
+  <section class="card hidden" id="message">
+    <div class="eyebrow">A little something for you</div>
+    <h2>Ek baat kehni thi...</h2>
+    <div class="letter" id="letter"></div>
+    <div class="actions">
+      <button class="primary secondary" onclick="copyAnswers()">Copy answers</button>
+      <button class="primary" onclick="copyMessage()">Copy message</button>
+    </div>
+    <div class="small-note">Thank you for taking this little trip down memory lane.</div>
+  </section>
+</main>
+<script>
+const questions=[
+ {q:"Yaad hai hum iss baar relationship mein kab aaye the?",type:"date",answer:"7 august",hint:"Date yaad kijiye. Format: 7 August"},
+ {q:"Yaad hai hamari first kiss kab hui thi?",type:"date",answer:"24 october",hint:"Ek date aur... format: 24 October"},
+ {q:"Main aaj bhi sabse zyada pyaar kisse karta hoon aur kiske liye kuch bhi kar sakta hoon?",type:"open",hint:"Jo dil mein aaye, likh dijiye."}
+];
+const message=`Yaarrr, mujhe bahottt zyada yaad aati hai aapki, literally har second. Mujhe pata hai aap bhi yahi bologi ki "mujhe bhi aati hai aapki yaad", par sach kahun toh aisa bilkul nahi lagta. Aapko meri yaad aati toh shayad ek message toh kar hi sakti thi, but anyways chhodo...
+
+Aaj bhi kuch bura hota hai ya achha, toh sabse pehle aapko batane ka mann karta hai mera, par bata hi nahi sakta main. Kabhi purani baatein yaad aa jaati hain toh apne aap hass deta hoon. Sochta hoon ki kaash sab pehle jaisa ho paaye, when you were actually interested in me.
+
+Main aapse koi shikayat nahi kar raha, na hi aapko force kar raha hoon mujhse baat karne ke liye. I'm telling you all this because ye sab bolne se mera mind thoda halka ho jaata hai. Aur agar aapko ye sab sunkar bura lagta hai, toh please bata dena yaar. ✋
+
+Bas aapki yaad hi aati rehti hai din bhar, aur main message bhi nahi kar pata kyunki har baar lagta hai ki kahin main aapko disturb toh nahi kar raha. Chalo, ye bhi chhodo...
+
+Aapko ye toh pata hi hai ki main aapse kitna pyaar karta hoon, toh iss baar woh nahi bataunga. 🥰
+
+Thankyou ❤️`;
+let index=0,answers=[],audioCtx=null,playing=false,oscillators=[];
+function show(id){['welcome','quiz','finish','message'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));}
+function start(){index=0;answers=[];show('quiz');render();}
+function render(){
+ const q=questions[index];
+ document.getElementById('level').textContent=`LEVEL 0${index+1} / 03`;
+ document.getElementById('bar').style.width=`${index/3*100}%`;
+ document.getElementById('symbol').textContent=`0${index+1}`;
+ document.getElementById('question').textContent=q.q;
+ document.getElementById('subtext').textContent=q.hint;
+ document.getElementById('feedback').textContent='';
+ document.getElementById('answerArea').innerHTML=q.type==='open'?'<textarea id="answer" placeholder="Type your answer here..."></textarea>':'<input id="answer" autocomplete="off" placeholder="Type your answer here...">';
+ document.getElementById('checkBtn').innerHTML=index===2?'Finish this level ✓':'Check answer →';
+}
+function normalize(s){return s.toLowerCase().replace(/[^a-z0-9]/g,'').replace('th','');}
+function checkAnswer(){
+ const val=document.getElementById('answer').value.trim();
+ const fb=document.getElementById('feedback');
+ if(!val){fb.textContent='Ek answer toh likhiye!';return;}
+ if(questions[index].type==='date'){
+  const n=normalize(val);
+  const valid=index===0?['7august','7aug','august7','7thaugust'].includes(n):['24october','24oct','october24','24thoctober'].includes(n);
+  if(!valid){fb.textContent='Hmm, ek baar aur sochiye. Aapko yaad aa jayega!';return;}
+ }
+ answers.push(val);
+ if(index<2){index++;render();document.getElementById('quiz').classList.remove('success');void document.getElementById('quiz').offsetWidth;document.getElementById('quiz').classList.add('success');}
+ else{document.getElementById('bar').style.width='100%';show('finish');}
+}
+function reveal(){document.getElementById('letter').textContent=message;show('message');}
+function copyAnswers(){
+ const text=questions.map((q,i)=>`${i+1}. ${q.q}\nAnswer: ${answers[i]||''}`).join('\n\n');
+ navigator.clipboard?.writeText(text).then(()=>alert('Answers copied!')).catch(()=>alert(text));
+}
+function copyMessage(){navigator.clipboard?.writeText(message).then(()=>alert('Message copied!')).catch(()=>alert('Copy is not available in this browser.'));}
+document.getElementById('soundBtn').addEventListener('click',async()=>{
+ const btn=document.getElementById('soundBtn');
+ if(playing){oscillators.forEach(o=>{try{o.stop()}catch(e){}});oscillators=[];playing=false;btn.textContent='♫ Play music';return;}
+ const AC=window.AudioContext||window.webkitAudioContext;
+ if(!AC){btn.textContent='Music unavailable';return;}
+ audioCtx=new AC();await audioCtx.resume();
+ const notes=[261.63,329.63,392,329.63,293.66,349.23,440,349.23];
+ notes.forEach((freq,i)=>{
+  const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();
+  osc.type='sine';osc.frequency.value=freq;gain.gain.value=.018;
+  osc.connect(gain);gain.connect(audioCtx.destination);
+  osc.start(audioCtx.currentTime+i*.55);osc.stop(audioCtx.currentTime+i*.55+.48);
+  oscillators.push(osc);
+ });
+ playing=true;btn.textContent='♫ Music on';
+ setTimeout(()=>{playing=false;btn.textContent='♫ Play music';oscillators=[];},notes.length*550);
+});
+</script>
+</body>
+</html>
